@@ -1,0 +1,11 @@
+{
+  "name": "픽셀 숲속 마을",
+  "short_name": "숲속마을",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#2f4a2a",
+  "theme_color": "#5b8c3e",
+  "icons": [
+    { "src": "icon.png", "sizes": "192x192", "type": "image/png" }
+  ]
+}

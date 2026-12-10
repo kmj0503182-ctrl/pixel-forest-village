@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>픽셀 숲속 마을</title>
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#5b8c3e">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="topbar">
+    <div class="brand"><img src="icon.png" alt=""><span>픽셀 숲속 마을</span></div>
+    <div id="staffbar" aria-label="직원 상태"></div>
+    <div class="top-right">
+      <span id="modeBadge" class="badge"></span>
+      <button id="mailBtn" class="pixel-btn" title="우체통">✉ <span id="mailCount">0</span></button>
+      <button id="settingsBtn" class="pixel-btn" title="설정">⚙ 설정</button>
+    </div>
+  </header>
+
+  <main>
+    <aside id="board">
+      <section class="col" data-col="todo"><h2>할 일 <span class="count"></span></h2><div class="cards"></div></section>
+      <section class="col" data-col="doing"><h2>하는 중 <span class="count"></span></h2><div class="cards"></div></section>
+      <section class="col" data-col="done"><h2>완료 <span class="count"></span></h2><div class="cards"></div></section>
+    </aside>
+
+    <section id="village"><div id="connLost" hidden>마을 서버와 연결이 끊겼어요. PC에서 마을이 켜져 있는지 확인해 주세요. 다시 연결하는 중…</div></section>
+
+    <nav id="sheetTabs" aria-label="아래 서랍 전환">
+      <span class="grip" aria-hidden="true"></span>
+      <button type="button" data-sheet="chat" class="on">💬 채팅</button>
+      <button type="button" data-sheet="board">📋 작업 보드</button>
+    </nav>
+
+    <aside id="chat">
+      <div id="chatEmpty" class="chat-empty">
+        <p>🌲 마을에 오신 걸 환영해요!</p>
+        <p>마을의 <b>직원</b>을 클릭하거나<br>위쪽 이름표를 눌러 일을 맡겨 보세요.</p>
+        <p class="hint">우체통을 누르면 완료된 결과 편지를 볼 수 있어요.<br>건물을 누르면 자료·결과물 폴더를 열 수 있어요.</p>
+      </div>
+      <div id="chatPanel" hidden>
+        <div class="chat-head">
+          <span class="avatar" id="chatAvatar"></span>
+          <div>
+            <div class="chat-name" id="chatName"></div>
+            <div class="chat-state" id="chatState"></div>
+          </div>
+          <button class="icon-btn" id="chatClose" title="닫기">✕</button>
+        </div>
+        <div class="task-pick">
+          <select id="taskSelect" aria-label="이 직원의 일 목록"></select>
+          <button class="pixel-btn small" id="newTaskBtn">+ 새 일</button>
+          <button class="pixel-btn small" id="materialsBtn" title="자료 올리기·보기">📎 자료</button>
+        </div>
+        <div id="taskInfo" class="task-info"></div>
+        <div id="messages" class="messages"></div>
+        <form id="chatForm">
+          <div class="form-row" id="buildingRow">
+            <label for="buildingSelect">어느 건물 일인가요?</label>
+            <select id="buildingSelect"></select>
+          </div>
+          <div class="form-hint" id="formHint"></div>
+          <textarea id="chatInput" rows="3" placeholder="할 일을 적어 주세요 (Enter 보내기, Shift+Enter 줄바꿈)"></textarea>
+          <div class="form-actions">
+            <button type="button" class="pixel-btn small danger" id="cancelTaskBtn" hidden>일 취소</button>
+            <button type="submit" class="pixel-btn primary" id="sendBtn">보내기</button>
+          </div>
+        </form>
+      </div>
+    </aside>
+  </main>
+
+  <div id="modal" class="modal" hidden>
+    <div class="modal-box">
+      <div class="modal-head"><h3 id="modalTitle"></h3><button class="icon-btn" id="modalClose">✕</button></div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="/lib/phaser.min.js"></script>
+  <script src="village.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>

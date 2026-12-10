@@ -1,0 +1,14 @@
+# 설치 부품
+node_modules/
+
+# 개인 기록 (깃허브에 올리지 않음)
+data/auth.json
+data/tasks.json
+data/server.log
+data/지운자료/
+
+# 건물별 자료·결과물 (폴더 구조만 올림)
+건물/*/자료/*
+건물/*/결과물/*
+!건물/*/자료/.gitkeep
+!건물/*/결과물/.gitkeep
