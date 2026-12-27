@@ -1,0 +1,33 @@
+name: Update README
+
+# main이 바뀔 때마다 README의 자동 생성 구간을 다시 만들어 커밋한다.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: readme
+  cancel-in-progress: false
+
+jobs:
+  readme:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: oven-sh/setup-bun@v2
+      - run: bun scripts/update-readme.mjs
+      - name: Commit
+        run: |
+          if git diff --quiet -- README.md; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "README 자동 갱신" -- README.md
+          git pull --rebase origin main
+          git push origin HEAD:main
